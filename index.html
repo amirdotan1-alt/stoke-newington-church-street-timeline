@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stoke Newington Church Street - Business Change Timeline</title>
+    <link rel="stylesheet" href="./styles.css?v=20260503-livefix-01" />
+  </head>
+  <body>
+    <div class="mobile-nav-bar">
+      <button
+        id="mobileNavOpenBtn"
+        class="mobile-nav-trigger"
+        type="button"
+        aria-expanded="false"
+        aria-controls="topNavMorePanel"
+        aria-label="Open menu"
+      >
+        <span class="top-nav-more-btn-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="top-nav-more-btn-label">Menu</span>
+      </button>
+    </div>
+    <header class="page-header">
+      <div>
+        <h1>The History Of Every Shop in Stoke Newington Church Street</h1>
+        <p class="heading-tagline">An interactive exploration of business change, continuity, and shopfront evolution on one London street, from the 1840s to today.</p>
+      </div>
+      <div class="header-meta">
+        <p class="credit">
+          A project by
+          <a href="https://stokenewingtonhistory.com/" target="_blank" rel="noopener noreferrer">StokeNewingtonHistory.com</a>
+        </p>
+      </div>
+    </header>
+    <nav class="top-nav" aria-label="Primary Views">
+      <button
+        id="navLookupBtn"
+        class="top-nav-link is-active"
+        type="button"
+        data-view="lookup"
+        aria-current="page"
+      >
+        Quick Lookup
+      </button>
+      <button
+        id="navExplorerBtn"
+        class="top-nav-link"
+        type="button"
+        data-view="explorer"
+      >
+        Research Explorer
+      </button>
+      <button
+        id="navDashboardBtn"
+        class="top-nav-link"
+        type="button"
+        data-view="dashboard"
+      >
+        Street Insights
+      </button>
+      <button
+        id="navSurveyBtn"
+        class="top-nav-link"
+        type="button"
+        data-view="survey"
+      >Photo Survey</button>
+      <button
+        id="navDocumentBtn"
+        class="top-nav-link"
+        type="button"
+        data-view="book"
+      >
+        The Book
+      </button>
+      <button
+        id="navAboutBtn"
+        class="top-nav-link"
+        type="button"
+        data-view="about"
+      >
+        About This Project
+      </button>
+      <button
+        id="navMoreBtn"
+        class="top-nav-link top-nav-more-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="topNavMorePanel"
+        aria-label="Open menu"
+      >
+        <span class="top-nav-more-btn-icon" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="top-nav-more-btn-label">Menu</span>
+      </button>
+    </nav>
+    <div id="topNavMorePanel" class="top-nav-more-panel" hidden aria-hidden="true"></div>
+
+    <section id="lookupView" class="view-pane lookup-view is-active" aria-label="Quick Lookup View">
+      <div class="view-header view-header-shell">
+        <h2 class="view-title section-heading-h2">Quick Lookup</h2>
+      </div>
+      <div class="lookup-shell">
+        <section class="lookup-hero" aria-label="Quick lookup">
+          <h3 class="lookup-hero-title section-heading-h3">Find an address, business, or owner</h3>
+          <p id="lookupIntro" class="lookup-intro">
+            Explore the timeline of each shop and the businesses recorded on Stoke Newington Church Street.
+          </p>
+          <div class="lookup-search-row">
+            <div
+              id="lookupSearchBox"
+              class="search-tokenizer lookup-search-tokenizer"
+              role="combobox"
+              aria-expanded="false"
+              aria-owns="lookupSuggestions"
+              aria-haspopup="listbox"
+            >
+              <input
+                id="lookupSearchInput"
+                class="lookup-search-input"
+                type="text"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Search by address, business, or owner"
+                aria-label="Search by address, business, or owner"
+              />
+              <div id="lookupSuggestions" class="search-suggestions lookup-suggestions" role="listbox" aria-label="Quick lookup suggestions"></div>
+            </div>
+            <button id="lookupResetBtn" class="timeline-action-btn lookup-reset-btn" type="button" hidden>
+              Clear Search
+            </button>
+          </div>
+          <p class="lookup-helper">
+            Try <button type="button" class="lookup-example-btn" data-query="179">179</button>,
+            <button type="button" class="lookup-example-btn" data-query="Gino's">Gino's</button>,
+            <button type="button" class="lookup-example-btn" data-query="butcher">butcher</button>, or
+            <button type="button" class="lookup-example-btn" data-query="Jackson">Jackson</button>,
+            <button type="button" class="lookup-example-btn" data-query="William Widdows">William Widdows</button>,
+            <button type="button" class="lookup-example-btn" data-query="Mind">Mind</button>,
+            <button type="button" class="lookup-example-btn" data-query="estate agent">estate agent</button>, or
+            <button type="button" class="lookup-example-btn" data-query="Mother Kelly's">Mother Kelly's</button>.
+          </p>
+        </section>
+
+        <section class="lookup-results-shell" aria-label="Quick lookup results">
+          <div class="lookup-results-head">
+            <p id="lookupMeta" class="meta lookup-meta" aria-live="polite"></p>
+            <label id="lookupCurrentOnlyControl" class="lookup-current-only-control" hidden>
+              <input id="lookupCurrentOnlyToggle" type="checkbox" checked />
+              <span>Current shops only</span>
+            </label>
+          </div>
+          <main id="lookupResults" class="lookup-results" aria-live="polite"></main>
+        </section>
+      </div>
+    </section>
+
+    <section id="explorerView" class="view-pane explorer-view" aria-label="Research Explorer View" hidden>
+    <div class="view-header view-header-app">
+      <h2 class="view-title section-heading-h2">Research Explorer</h2>
+    </div>
+    <div id="appShell" class="app-shell">
+      <aside id="sidePanel" class="side-panel" aria-label="Filters Panel">
+        <div class="side-panel-header">
+          <h3 class="side-panel-title section-heading-h3">Filters</h3>
+          <button id="sidePanelToggle" class="side-panel-toggle" type="button" aria-expanded="true" aria-label="Collapse Filters Panel">↤</button>
+        </div>
+        <div id="sidePanelBody" class="side-panel-body">
+          <section class="story-presets" aria-label="Story Presets">
+            <label class="story-presets-control">
+              <div class="field-head">
+                <span>Explore Street Stories</span>
+                <button id="storyPresetResetBtn" type="button" class="reset-link">Reset</button>
+              </div>
+              <select id="storyPresetSelect">
+                <option value="" selected>Choose a Story...</option>
+                <option value="manufacturing-vs-estate-agents">The Rise and Decline of Manufacturing and Craft Trades</option>
+                <option value="victorian-artisans">Victorian Artisans (1847-1900)</option>
+                <option value="interwar-high-street">The Interwar Years (1918-1939)</option>
+                <option value="postwar-convenience-boom">Postwar Convenience Boom (1945-1970)</option>
+                <option value="dining-street-emergence">Dining Street Emergence (1980-Present)</option>
+                <option value="emerging-business-types-last-25-years">Emerging Business Types (Last 25 Years)</option>
+                <option value="beauty-and-wellness">Beauty and Wellness Shift</option>
+                <option value="fashion-corridor">Fashion Corridor Through Time</option>
+                <option value="retail-to-services-transition">Retail to Services Transition</option>
+              </select>
+            </label>
+          </section>
+          <div class="side-panel-divider" aria-hidden="true"></div>
+
+          <section class="controls" aria-label="Timeline controls">
+            <div class="controls-main">
+              <label class="scope-control">
+                <span>Address Set</span>
+                <select id="shopScopeFilter">
+                  <option value="current" selected>Current Shops Only</option>
+                  <option value="all">All (Incl. residential and demolished)</option>
+                </select>
+              </label>
+              <div id="searchModeToggle" class="theme-segmented search-mode-toggle" role="group" aria-label="Search Mode">
+                <button
+                  id="searchModeKeywordBtn"
+                  class="theme-segment-btn is-active"
+                  type="button"
+                  data-search-mode="keyword"
+                  aria-pressed="true"
+                >
+                  Keyword
+                </button>
+                <button
+                  id="searchModeAddressBtn"
+                  class="theme-segment-btn"
+                  type="button"
+                  data-search-mode="address"
+                  aria-pressed="false"
+                >
+                  Address
+                </button>
+              </div>
+              <label class="address-control">
+                <div class="field-head">
+                  <span>Search Addresses</span>
+                  <button id="addressClearBtn" type="button" class="inline-link">Clear</button>
+                </div>
+                <div id="addressInput" class="search-tokenizer address-tokenizer" role="combobox" aria-expanded="false" aria-owns="addressSuggestions" aria-haspopup="listbox">
+                  <div id="addressPills" class="search-pills"></div>
+                  <input id="addressTextInput" type="text" placeholder="e.g. 179, 183" />
+                  <div id="addressSuggestions" class="search-suggestions" role="listbox" aria-label="Address suggestions"></div>
+                </div>
+              </label>
+              <label class="search-control">
+                <div class="field-head">
+                  <span>Search Businesses or Owner</span>
+                  <button id="searchClearBtn" type="button" class="inline-link">Clear</button>
+                </div>
+                <div id="searchInput" class="search-tokenizer" role="combobox" aria-expanded="false" aria-owns="searchSuggestions" aria-haspopup="listbox">
+                  <div id="searchPills" class="search-pills"></div>
+                  <textarea id="searchTextInput" rows="2" placeholder="e.g. Butcher, Estate Agent, Gino's, Jackson, 121. You can specify more than one keyword."></textarea>
+                  <div id="searchSuggestions" class="search-suggestions" role="listbox" aria-label="Search suggestions"></div>
+                </div>
+                <small class="search-note">
+                  <span>Note1: Keyword search is based on the underlying source data and how each business entry was recorded at the time.</span>
+                  <span>Note2: Source entries have been normalised to reflect business continuity over time. Minor name/owner variations (for example family succession) are grouped as one continuing business.</span>
+                </small>
+              </label>
+              <div class="top-filters">
+                <div class="timespan-filter">
+                  <div class="filter-head">
+                    <span>Time</span>
+                    <button id="yearRangeResetBtn" type="button" class="reset-link">Reset</button>
+                  </div>
+                  <div class="timespan-slider-row">
+                    <div id="yearSliderControl" class="slider-control">
+                      <span id="yearMinBubble" class="slider-bubble slider-bubble-min">-</span>
+                      <span id="yearMaxBubble" class="slider-bubble slider-bubble-max">-</span>
+                      <div class="slider-stack year-slider-stack">
+                        <div class="slider-track-base" aria-hidden="true"></div>
+                        <div class="slider-track-active" aria-hidden="true"></div>
+                        <input id="yearMinRange" type="range" min="0" max="100" value="0" step="1" />
+                        <input id="yearMaxRange" type="range" min="0" max="100" value="100" step="1" />
+                      </div>
+                      <div id="yearTickScale" class="slider-ticks" aria-hidden="true"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="age-filter">
+                <div class="filter-head">
+                  <span>Business Age (Years)</span>
+                  <button id="ageRangeResetBtn" type="button" class="reset-link">Reset</button>
+                </div>
+                <div class="timespan-slider-row">
+                  <div id="ageSliderControl" class="slider-control">
+                    <span id="ageMinBubble" class="slider-bubble slider-bubble-min">-</span>
+                    <span id="ageMaxBubble" class="slider-bubble slider-bubble-max">-</span>
+                    <div class="slider-stack age-slider-stack">
+                      <div class="slider-track-base" aria-hidden="true"></div>
+                      <div class="slider-track-active" aria-hidden="true"></div>
+                      <input id="ageMinRange" type="range" min="0" max="100" value="0" step="1" />
+                      <input id="ageMaxRange" type="range" min="0" max="100" value="100" step="1" />
+                    </div>
+                    <div id="ageTickScale" class="slider-ticks" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+              <label class="current-status-control">
+                <span>Current Status</span>
+                <select id="currentStatusFilter">
+                  <option value="all" selected>All Statuses</option>
+                  <option value="occupied">Occupied</option>
+                  <option value="vacant">Vacant</option>
+                  <option value="residential-demolished">Residential/Demolished</option>
+                </select>
+              </label>
+              <label class="change-intensity-control">
+                <span>Number of Changes</span>
+                <select id="changeIntensityFilter">
+                  <option value="all" selected>All</option>
+                  <option value="changes-0-4">0-4 Changes</option>
+                  <option value="changes-5-9">5-9 Changes</option>
+                  <option value="changes-10-14">10-14 Changes</option>
+                  <option value="changes-15-19">15-19 Changes</option>
+                  <option value="changes-20-plus">20+ Changes</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+        </div>
+      </aside>
+
+      <div class="main-panel">
+        <section id="explorerSummarySection" class="explorer-summary-section" aria-label="Selected Period Summary">
+          <div class="panel-heading-row">
+            <button
+              id="explorerSummaryToggleState"
+              type="button"
+              class="panel-disclosure is-open"
+              aria-expanded="true"
+              aria-controls="explorerSummaryDetails"
+            >
+              <span class="panel-disclosure-chevron" aria-hidden="true">▾</span>
+              <span id="explorerSummaryTitle" class="section-heading-h3">Selected Period Summary: 1847-2026</span>
+            </button>
+          </div>
+          <details id="explorerSummaryDetails" class="explorer-summary-details" open>
+            <summary class="panel-internal-summary" aria-hidden="true"></summary>
+            <div id="explorerSummaryCards" class="explorer-summary-cards" aria-live="polite"></div>
+          </details>
+        </section>
+
+        <section id="trendSection" class="trend-section">
+          <div class="panel-heading-row">
+            <button
+              id="trendToggleState"
+              type="button"
+              class="panel-disclosure"
+              aria-expanded="true"
+              aria-controls="trendDetails"
+            >
+              <span class="panel-disclosure-chevron" aria-hidden="true">▾</span>
+              <span class="section-heading-h3">Historical Trend</span>
+            </button>
+          </div>
+          <details id="trendDetails" class="trend-details">
+            <summary class="panel-internal-summary" aria-hidden="true"></summary>
+            <div class="trend-body">
+              <div id="trendScaleMode" class="trend-scale-toggle" role="group" aria-label="Historical trend scale">
+                <button type="button" class="trend-scale-btn is-active" data-mode="snapshot">Snapshot Spacing</button>
+                <button type="button" class="trend-scale-btn" data-mode="year">True Year Spacing</button>
+              </div>
+              <div id="trendEmpty" class="trend-empty">Add one or more search terms to view trend lines.</div>
+              <div id="trendChart" class="trend-chart" aria-label="Historical trend chart"></div>
+            </div>
+          </details>
+        </section>
+
+        <section id="streetContext" class="street-context" aria-label="Street View Diagram">
+          <div class="panel-heading-row">
+            <button
+              id="streetContextToggleState"
+              type="button"
+              class="panel-disclosure"
+              aria-expanded="true"
+              aria-controls="streetContextDetails"
+            >
+              <span class="panel-disclosure-chevron" aria-hidden="true">▾</span>
+              <span class="section-heading-h3">Street View</span>
+            </button>
+          </div>
+          <details id="streetContextDetails" class="street-context-details" open>
+            <summary class="panel-internal-summary" aria-hidden="true"></summary>
+            <div class="street-context-body">
+              <div class="street-context-head">
+                <span id="streetContextSummary"></span>
+              </div>
+              <div class="street-lane">
+                <span class="street-lane-label">North Side</span>
+                <div id="streetNorthLane" class="street-lane-cells"></div>
+              </div>
+              <div class="street-lane">
+                <span class="street-lane-label">South Side</span>
+                <div id="streetSouthLane" class="street-lane-cells"></div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="timeline-zoom" aria-label="Timeline Zoom Controls">
+          <div class="timeline-zoom-left">
+            <h3 class="timeline-zoom-title section-heading-h3">Timeline</h3>
+          </div>
+          <div class="timeline-zoom-main-controls">
+            <label class="sort-control">
+              <span>Sort By</span>
+              <select id="sortSelect">
+                <option value="odd-first">Address: Odd First</option>
+                <option value="even-first">Address: Even First</option>
+                <option value="address-asc">Address: Low to High</option>
+                <option value="address-desc">Address: High to Low</option>
+                <option value="changes-desc">Changes: Most to Fewest</option>
+                <option value="changes-asc">Changes: Fewest to Most</option>
+                <option value="current-age-desc">Current Business Age: Oldest to Newest</option>
+                <option value="current-age-asc">Current Business Age: Newest to Oldest</option>
+                <option value="current-name-asc">Current Business Name: A to Z</option>
+                <option value="current-name-desc">Current Business Name: Z to A</option>
+                <option value="vacant-first">Current Status: Vacant First</option>
+                <option value="occupied-first">Current Status: Occupied First</option>
+                <option value="random">Random</option>
+              </select>
+            </label>
+            <div id="timelineRowActions" class="timeline-row-actions" role="group" aria-label="Address row actions">
+              <button id="openAllRowsInlineBtn" type="button" class="timeline-action-btn">
+                <span>Open All</span>
+              </button>
+              <button id="closeAllRowsInlineBtn" type="button" class="timeline-action-btn">
+                <span>Close All</span>
+              </button>
+            </div>
+            <label class="toggle meta-vacancy">
+              <input id="vacantToggle" type="checkbox" checked />
+              <span>Show Vacant / Not Listed Periods</span>
+            </label>
+            <label class="toggle meta-vacancy meta-bookmarked">
+              <input id="bookmarkedOnlyToggle" type="checkbox" />
+              <span>Bookmarked Only</span>
+            </label>
+          </div>
+          <div class="timeline-zoom-right">
+            <label class="zoom-control">
+              <span class="zoom-icon zoom-icon-out" aria-hidden="true"></span>
+              <input id="zoomSlider" type="range" min="10" max="100" step="1" value="100" />
+              <span class="zoom-icon zoom-icon-in" aria-hidden="true"></span>
+              <span id="zoomOutValue">100%</span>
+            </label>
+          </div>
+        </section>
+        <p class="timeline-zoom-note">Colours are used to distinguish the many different businesses across the timeline; they do not represent business categories.</p>
+
+        <section class="mobile-sort" aria-label="Mobile Sort Controls">
+          <label class="sort-control">
+            <span>Sort By</span>
+            <select id="sortSelectMobile">
+              <option value="odd-first">Address: Odd First</option>
+              <option value="even-first">Address: Even First</option>
+              <option value="address-asc">Address: Low to High</option>
+              <option value="address-desc">Address: High to Low</option>
+              <option value="changes-desc">Changes: Most to Fewest</option>
+              <option value="changes-asc">Changes: Fewest to Most</option>
+              <option value="current-age-desc">Current Business Age: Oldest to Newest</option>
+              <option value="current-age-asc">Current Business Age: Newest to Oldest</option>
+              <option value="current-name-asc">Current Business Name: A to Z</option>
+              <option value="current-name-desc">Current Business Name: Z to A</option>
+              <option value="vacant-first">Current Status: Vacant First</option>
+              <option value="occupied-first">Current Status: Occupied First</option>
+              <option value="random">Random</option>
+            </select>
+          </label>
+        </section>
+
+        <p id="meta" class="meta" aria-live="polite"></p>
+        <main id="timeline" class="timeline" aria-live="polite"></main>
+      </div>
+    </div>
+    </section>
+
+    <section id="dashboardView" class="view-pane dashboard-view" aria-label="Street Insights View" hidden>
+      <div class="dashboard-shell">
+        <div class="view-header view-header-shell">
+          <h2 class="view-title section-heading-h2">Street Insights</h2>
+        </div>
+        <article class="dashboard-intro-card">
+          <h3 class="section-heading-h3 dashboard-intro-title">What 170 Years of Listings Reveal</h3>
+          <div class="dashboard-intro-copy">
+            <p>
+              Street Insights turns the project’s detailed shop-by-shop research into a broader view of how Stoke Newington Church Street has changed over time. By transcribing historic directories, digitising the listings, and structuring them into a searchable dataset, the project can reveal longer-term patterns in occupancy, churn, business mix, and the age of current traders.
+            </p>
+            <p>
+              That analysis is not fixed to the archive alone. The underlying survey continues to be updated as businesses open, close, move, and change use, allowing the street’s longer history to be read alongside the most recent changes happening on the ground.
+            </p>
+          </div>
+        </article>
+        <div id="dashboardCards" class="dashboard-cards" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="surveyView" class="view-pane survey-view" aria-label="Shop Survey View" hidden>
+      <div class="survey-shell">
+        <div class="view-header view-header-app">
+          <h2 class="view-title section-heading-h2">Photo Survey</h2>
+        </div>
+        <section class="survey-stage">
+          <div class="survey-toolbar" aria-label="Survey controls">
+            <div id="surveyPhotoCount" class="survey-photo-count section-heading-h3" aria-live="polite"></div>
+            <div class="trend-scale-toggle survey-mode-toggle" role="group" aria-label="Survey layout mode">
+              <button id="surveyTimelineModeBtn" class="trend-scale-btn survey-mode-btn is-active" type="button" aria-pressed="true">
+                Timeline View
+              </button>
+              <button id="surveyAnnualModeBtn" class="trend-scale-btn survey-mode-btn" type="button" aria-pressed="false">
+                Year View
+              </button>
+              <button id="surveyStreetModeBtn" class="trend-scale-btn survey-mode-btn" type="button" aria-pressed="false">
+                Street View
+              </button>
+            </div>
+            <div id="surveyMobileModeToggle" class="trend-scale-toggle survey-mobile-mode-toggle" role="group" aria-label="Mobile photo survey mode" hidden>
+              <button id="surveyMobileAddressModeBtn" class="trend-scale-btn survey-mobile-mode-btn is-active" type="button" aria-pressed="true">
+                By Address
+              </button>
+              <button id="surveyMobileYearModeBtn" class="trend-scale-btn survey-mobile-mode-btn" type="button" aria-pressed="false">
+                By Year
+              </button>
+            </div>
+            <label id="surveyAnnualYearWrap" class="sort-control survey-sort-control" hidden>
+              <span>Year</span>
+              <select id="surveyAnnualYearSelect"></select>
+            </label>
+            <label id="surveyAnnualCurrentWrap" class="survey-annual-current-toggle" hidden>
+              <input id="surveyAnnualCurrentToggle" type="checkbox" />
+              <span class="survey-annual-current-label">Highlight Current Shops</span>
+            </label>
+            <label id="surveyTimelineSortWrap" class="sort-control survey-sort-control" hidden>
+              <span>Sort By</span>
+              <select id="surveyTimelineSortSelect">
+                <option value="odd-first">Address: Odd First</option>
+                <option value="even-first">Address: Even First</option>
+                <option value="address-asc">Address: Low to High</option>
+                <option value="address-desc">Address: High to Low</option>
+                <option value="changes-desc">Changes: Most to Fewest</option>
+                <option value="changes-asc">Changes: Fewest to Most</option>
+                <option value="current-name-asc">Current Business Name: A to Z</option>
+                <option value="current-name-desc">Current Business Name: Z to A</option>
+                <option value="random">Random</option>
+              </select>
+            </label>
+            <label class="sort-control survey-change-filter-control">
+              <span>Changes</span>
+              <select id="surveyChangeFilterSelect">
+                <option value="all">All</option>
+                <option value="1">1 Change</option>
+                <option value="2">2 Changes</option>
+                <option value="3">3 Changes</option>
+                <option value="4">4 Changes</option>
+                <option value="5">5 Changes</option>
+              </select>
+            </label>
+            <div id="surveyZoomControls" class="timeline-zoom-main-controls survey-controls" role="group" aria-label="Survey zoom controls" hidden>
+              <label class="sort-control survey-zoom-wrap">
+                <span class="survey-zoom-label">Zoom</span>
+              </label>
+              <div class="trend-scale-toggle survey-zoom-toggle" role="group" aria-label="Survey zoom mode">
+                <button id="surveyZoomOverviewBtn" class="trend-scale-btn survey-zoom-btn" type="button" aria-pressed="false">Overview</button>
+                <button id="surveyZoomInspectBtn" class="trend-scale-btn survey-zoom-btn is-active" type="button" aria-pressed="true">Inspect</button>
+              </div>
+              <button id="surveyResetViewBtn" class="timeline-action-btn" type="button">Reset View</button>
+            </div>
+            <button id="surveyOpenNavigatorBtn" class="timeline-action-btn survey-open-navigator-btn" type="button" hidden>Open Navigator</button>
+          </div>
+          <div id="surveyViewport" class="survey-viewport" tabindex="0" aria-label="Zoomable street survey canvas">
+            <div id="surveyCanvas" class="survey-canvas"></div>
+          </div>
+          <aside id="surveyMinimap" class="survey-minimap" hidden aria-label="Survey navigator">
+            <div class="survey-minimap-header">
+              <div class="survey-minimap-title section-heading-h3">Navigator</div>
+              <button
+                id="surveyMinimapToggle"
+                class="survey-minimap-toggle"
+                type="button"
+                aria-expanded="true"
+                aria-label="Close Navigator"
+                title="Close Navigator"
+              >
+                ×
+              </button>
+            </div>
+            <div id="surveyMinimapBody" class="survey-minimap-body">
+              <div id="surveyMinimapContent" class="survey-minimap-content">
+                <div id="surveyMinimapCanvas" class="survey-minimap-canvas">
+                  <div id="surveyMinimapViewportRect" class="survey-minimap-viewport"></div>
+                </div>
+                <div id="surveyPanpad" class="survey-panpad" aria-label="Survey pan controls">
+                  <button id="surveyPanUpBtn" class="timeline-action-btn survey-pan-btn" type="button" aria-label="Pan up">↑</button>
+                  <div class="survey-panpad-row">
+                    <button id="surveyPanLeftBtn" class="timeline-action-btn survey-pan-btn" type="button" aria-label="Pan left">←</button>
+                    <button id="surveyPanRightBtn" class="timeline-action-btn survey-pan-btn" type="button" aria-label="Pan right">→</button>
+                  </div>
+                  <button id="surveyPanDownBtn" class="timeline-action-btn survey-pan-btn" type="button" aria-label="Pan down">↓</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </section>
+
+    <section id="documentView" class="view-pane document-view" aria-label="Project Document View" hidden>
+      <div class="document-shell">
+        <div class="view-header view-header-shell">
+          <h2 class="view-title section-heading-h2">The Book</h2>
+        </div>
+        <div class="document-card">
+          <div class="document-header">
+            <div>
+              <h3 class="section-heading-h3">About the Book</h3>
+              <p class="document-copy">
+                This book brings together the full story of Stoke Newington Church Street in a single, easy-to-read format. Drawing on the same research behind the Research Explorer and Street Insights sections of this site, it traces more than 170 years of change shop by shop, showing how businesses opened, evolved, disappeared, and shaped the character of the street over time.
+              </p>
+              <p class="document-copy">
+                Built from extensive work with historical street directories and other local sources, the book packages the site’s detailed timeline data and broader patterns into a more accessible narrative. It is designed for readers who want to explore the history of the street without navigating the interactive tools, while still benefiting from the depth of the underlying research.
+              </p>
+              <p class="document-copy">
+                Find out more about this book project
+                <a href="https://stokenewingtonhistory.com/the-history-of-every-shop-in-stoke-newington-church-street-the-book/" target="_blank" rel="noopener noreferrer">here</a>.
+              </p>
+            </div>
+            <a
+              class="timeline-action-btn document-open-link"
+              href="./Book/The%20History%20of%20Every%20Shop%20in%20Stoke%20Newington%20Church%20Street.pdf"
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Download PDF
+            </a>
+          </div>
+          <object
+            id="bookPreview"
+            class="document-frame"
+            data-book-src="./Book/The%20History%20of%20Every%20Shop%20in%20Stoke%20Newington%20Church%20Street.pdf#view=FitH"
+            type="application/pdf"
+            title="Project document PDF viewer"
+          >
+            <p class="document-fallback">
+              This device cannot display the embedded PDF.
+              <a href="./Book/The%20History%20of%20Every%20Shop%20in%20Stoke%20Newington%20Church%20Street.pdf" target="_blank" rel="noopener noreferrer">Open the PDF in a new tab</a>.
+            </p>
+          </object>
+          <p class="document-mobile-note">
+            If the book preview does not display on your phone, <a href="./Book/The%20History%20of%20Every%20Shop%20in%20Stoke%20Newington%20Church%20Street.pdf" target="_blank" rel="noopener noreferrer">open the PDF in a new tab</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="aboutView" class="view-pane about-view" aria-label="About This Project View" hidden>
+      <div class="about-shell">
+        <div class="view-header view-header-shell">
+          <h2 class="view-title section-heading-h2">About This Project</h2>
+        </div>
+        <article class="about-card">
+          <div class="about-layout">
+            <div class="about-copy-column">
+              <div class="about-copy">
+                <h3 class="section-heading-h3 about-copy-subheading">The Story Behind the Project</h3>
+                <p>
+                  This project is created by
+                  <a href="https://stokenewingtonhistory.com/about/" target="_blank" rel="noopener noreferrer">Amir Dotan</a>,
+                  a local historian and heritage advocate who has been researching, documenting and sharing the history of
+                  Stoke Newington since 2012. Amir moved to Stoke Newington in 2002, and over the years his long-standing
+                  interest in history, combined with a professional background in user experience design, has shaped an
+                  approach that makes local history accessible, visual and engaging.
+                </p>
+                <h3 class="section-heading-h3 about-copy-subheading">How the Project Began</h3>
+                <p>
+                  What began as an attempt to answer a simple question, “what used to be here?”, has grown into a long-term
+                  record of Stoke Newington Church Street’s commercial life. Drawing on archive research, historical street
+                  directories, photography and ongoing fieldwork, the project traces the history of every shop on the street
+                  from 1847 to the present day.
+                </p>
+                <h3 class="section-heading-h3 about-copy-subheading">What the Research Became</h3>
+                <p>
+                  At its core is
+                  <a href="https://stokenewingtonhistory.com/church-st-property-survey/" target="_blank" rel="noopener noreferrer">a property survey built from 24 street directories</a>
+                  and continually updated as businesses change. Over time, that research has expanded into a series of
+                  connected projects:
+                  <a href="https://stokenewingtonhistory.com/the-history-of-every-shop-in-stoke-newington-church-street-the-book/" target="_blank" rel="noopener noreferrer">a timeline-based book</a>,
+                  <a href="https://stokenewingtonhistory.com/annual-church-street-shopfronts-photo-survey/" target="_blank" rel="noopener noreferrer">annual street-wide shopfront photography</a>,
+                  <a href="https://stokenewingtonhistory.com/windows-into-the-past/" target="_blank" rel="noopener noreferrer">shop window history plaques</a>,
+                  <a href="https://stokenewingtonhistory.com/shop-time-machine/" target="_blank" rel="noopener noreferrer">visual reconstructions of past shopfronts</a>,
+                  and
+                  <a href="https://stokenewingtonhistory.com/2025/01/09/business-distribution-on-stoke-newington-church-street-a-look-at-entity-size/" target="_blank" rel="noopener noreferrer">analysis of the balance between independent businesses and chains</a>.
+                </p>
+                <p>
+                  Together, these strands aim to document, preserve and share the story of Church Street in ways that are
+                  useful, visual and easy to explore. They show not only how individual premises have changed, but how the
+                  street reflects wider shifts in local life, commerce and community. Recent analysis has also reinforced
+                  what makes Church Street distinctive today: it remains overwhelmingly independent, with around 90% of
+                  businesses falling outside the definition of a chain.
+                </p>
+                <p>
+                  The project is also shaped by regular conversations with shopkeepers, local residents and others who want
+                  to understand the story of a particular premises or the wider evolution of the street. That practical,
+                  place-based curiosity has helped turn the research into something that is not only archival, but actively
+                  useful in the present.
+                </p>
+              </div>
+            </div>
+
+            <div class="about-media-column" aria-label="Project imagery">
+              <a
+                class="about-media-card about-media-card-feature"
+                href="https://stokenewingtonhistory.com/church-st-property-survey/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://stokenewingtonhistory.com/wp-content/uploads/2024/06/screenshot-2024-06-10-at-17.54.53.png"
+                  alt="Property survey screenshot from Stoke Newington Church Street project overview"
+                  loading="lazy"
+                />
+                <h3 class="section-heading-h3 about-media-title">Property Survey</h3>
+                <span class="about-media-caption">The core survey tracing each address from 1847 onwards.</span>
+              </a>
+
+              <a
+                class="about-media-card"
+                href="https://stokenewingtonhistory.com/the-history-of-every-shop-in-stoke-newington-church-street-the-book/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://stokenewingtonhistory.com/wp-content/uploads/2024/07/screenshot-2024-07-02-at-13.24.08.png"
+                  alt="Book project image from Stoke Newington Church Street project overview"
+                  loading="lazy"
+                />
+                <h3 class="section-heading-h3 about-media-title">The Book</h3>
+                <span class="about-media-caption">An offline version of the street’s wider story.</span>
+              </a>
+
+              <a
+                class="about-media-card"
+                href="https://stokenewingtonhistory.com/windows-into-the-past/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://stokenewingtonhistory.com/wp-content/uploads/2024/12/img_5923.jpg"
+                  alt="Windows Into the Past image from Stoke Newington Church Street project overview"
+                  loading="lazy"
+                />
+                <h3 class="section-heading-h3 about-media-title">Windows Into the Past</h3>
+                <span class="about-media-caption">Plaques return the research to the street itself.</span>
+              </a>
+
+              <a
+                class="about-media-card"
+                href="https://stokenewingtonhistory.com/annual-church-street-shopfronts-photo-survey/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://stokenewingtonhistory.com/wp-content/uploads/2022/04/sncs2022-1.jpeg"
+                  alt="Annual shopfront photo survey image from Stoke Newington Church Street project overview"
+                  loading="lazy"
+                />
+                <h3 class="section-heading-h3 about-media-title">Photo Survey</h3>
+                <span class="about-media-caption">Annual photography capturing change as it happens.</span>
+              </a>
+
+              <a
+                class="about-media-card"
+                href="https://stokenewingtonhistory.com/shop-time-machine/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <img
+                  src="https://i.ytimg.com/vi/KN0bYADzqJ0/hqdefault.jpg"
+                  alt="Shop Time Machine video preview"
+                  loading="lazy"
+                />
+                <h3 class="section-heading-h3 about-media-title">Shop Time Machine</h3>
+                <span class="about-media-caption">A visual route into lost commercial histories.</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <template id="rowTemplate">
+      <article class="shop-row">
+        <div class="shop-label"></div>
+        <div class="track-wrap">
+          <div class="year-axis"></div>
+          <div class="track"></div>
+        </div>
+        <div class="details">
+          <div class="details-list"></div>
+          <div class="details-foot">
+            <a class="details-map-link" href="#" target="_blank" rel="noopener noreferrer">Google Maps</a>
+            <button class="details-close" type="button" aria-label="Close details">Close</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <div id="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+    <div id="kpiInfoModal" class="kpi-info-modal" hidden aria-hidden="true">
+      <div id="kpiInfoModalBackdrop" class="kpi-info-modal-backdrop"></div>
+      <div class="kpi-info-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="kpiInfoModalTitle">
+        <div class="kpi-info-modal-header">
+          <div id="kpiInfoModalTitle" class="kpi-info-modal-title section-heading-h2"></div>
+          <button id="kpiInfoModalCloseBtn" class="kpi-info-modal-close" type="button" aria-label="Close information">
+            ×
+          </button>
+        </div>
+        <div id="kpiInfoModalBody" class="kpi-info-modal-body"></div>
+      </div>
+    </div>
+    <div id="surveyLightbox" class="survey-lightbox" hidden aria-hidden="true">
+      <div id="surveyLightboxBackdrop" class="survey-lightbox-backdrop"></div>
+      <div class="survey-lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="surveyLightboxTitle">
+        <div class="survey-lightbox-toolbar">
+          <div class="survey-lightbox-title-wrap">
+            <div id="surveyLightboxTitle" class="survey-lightbox-title section-heading-h2"></div>
+            <div id="surveyLightboxNote" class="survey-lightbox-note" hidden></div>
+          </div>
+          <div class="survey-lightbox-actions">
+            <a
+              id="surveyLightboxMapsLink"
+              class="survey-lightbox-inline-btn survey-lightbox-maps-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open in Google Maps"
+              title="Open in Google Maps"
+            >
+              Open in Google Maps
+            </a>
+            <button id="surveyLightboxTimelineBtn" class="survey-lightbox-inline-btn" type="button">
+              Show shop timeline
+            </button>
+            <button id="surveyLightboxCloseBtn" class="survey-lightbox-close" type="button" aria-label="Close image">
+              <span aria-hidden="true">×</span>
+            </button>
+          </div>
+        </div>
+        <div class="survey-lightbox-stage">
+          <button id="surveyLightboxPrevBtn" class="survey-lightbox-side-btn prev" type="button" aria-label="Previous year"></button>
+          <img id="surveyLightboxImage" alt="" />
+          <div id="surveyLightboxEmptyState" class="survey-lightbox-empty-state" hidden>
+            <div id="surveyLightboxEmptyTitle" class="survey-lightbox-empty-title section-heading-h3"></div>
+            <p id="surveyLightboxEmptyBody" class="survey-lightbox-empty-body"></p>
+          </div>
+          <div id="surveyLightboxStageMeta" class="survey-lightbox-stage-meta" hidden>
+            <div id="surveyLightboxStageMetaText" class="survey-lightbox-stage-meta-text"></div>
+          </div>
+          <aside id="surveyLightboxTimelinePanel" class="survey-lightbox-timeline-overlay" hidden aria-label="Shop timeline">
+            <div class="survey-lightbox-timeline-overlay-header">
+              <div class="survey-lightbox-timeline-overlay-title section-heading-h3">Shop Timeline</div>
+            </div>
+            <div id="surveyLightboxTimelineList" class="survey-lightbox-timeline-overlay-list details-list"></div>
+          </aside>
+          <button id="surveyLightboxNextBtn" class="survey-lightbox-side-btn next" type="button" aria-label="Next year"></button>
+        </div>
+      </div>
+    </div>
+    <div id="mobileQuickActions" class="mobile-quick-actions" aria-hidden="true">
+      <button id="mobileOpenAllRowsBtn" class="mobile-quick-action-btn" type="button" aria-label="Open all visible rows">
+        <span>Open All</span>
+      </button>
+      <button id="mobileCloseAllRowsBtn" class="mobile-quick-action-btn" type="button" aria-label="Close all rows">
+        <span>Close All</span>
+      </button>
+      <button
+        id="mobileBackToTop"
+        class="mobile-back-to-top mobile-quick-action-btn"
+        type="button"
+        aria-label="Back to top"
+      >
+        <span>Back to Top</span>
+      </button>
+    </div>
+    <button
+      id="surveyDesktopBackToTop"
+      class="mobile-back-to-top survey-desktop-back-to-top"
+      type="button"
+      aria-label="Back to top"
+      aria-hidden="true"
+    >
+      <span>Back to Top</span>
+    </button>
+
+    <script src="./app.js?v=20260503-livefix-01"></script>
+  </body>
+</html>
