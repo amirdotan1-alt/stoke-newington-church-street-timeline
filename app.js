@@ -1002,6 +1002,26 @@ async function copyTextToClipboard(text) {
   }
 }
 
+async function buildAddressTimelineClipboardText(number) {
+  const normalized = normalizeSurveyAddressText(number);
+  if (!normalized) return "";
+  let shop = state.shops.find((entry) => normalizeSurveyAddressText(entry.number) === normalized) || null;
+  if (!shop) {
+    const detail = await ensureShopDetailLoaded(normalized);
+    if (detail) {
+      shop = buildShopFromDetail(normalized, detail);
+    }
+  }
+  if (!shop || !Array.isArray(shop.segments) || !shop.segments.length) return "";
+  const timelineLines = shop.segments
+    .filter((segment) => segment.kind !== "nodata")
+    .map((segment) => `${formatHistoryYearRange(segment)}: ${getDisplayLabelForSegment(segment)}`)
+    .join("\n");
+  return `The history of ${normalized} Stoke Newington Church Street:
+
+${timelineLines}`;
+}
+
 function applyAddressDeepLinkIfNeeded() {
   if (!state.pendingDeepLinkAddress || !refs.timeline) return;
   const target = normalizeAddressId(state.pendingDeepLinkAddress);
@@ -7930,6 +7950,7 @@ function buildLookupShareMenuMarkup(number) {
       >Share</button>
       <div class="share-menu" hidden>
         <button type="button" class="share-menu-item" data-share-action="copy" data-share-number="${escapeHtml(number)}">Copy Link</button>
+        <button type="button" class="share-menu-item" data-share-action="copy-text" data-share-number="${escapeHtml(number)}">Copy Timeline</button>
         <button type="button" class="share-menu-item" data-share-action="email" data-share-number="${escapeHtml(number)}">Email Link</button>
       </div>
     </div>
@@ -8984,6 +9005,7 @@ function render() {
     shareMenu.hidden = true;
     shareMenu.innerHTML = `
       <button type="button" class="share-menu-item" data-share-action="copy">Copy Link</button>
+      <button type="button" class="share-menu-item" data-share-action="copy-text">Copy Timeline</button>
       <button type="button" class="share-menu-item" data-share-action="email">Email Link</button>
     `;
     shareWrap.appendChild(shareBtn);
@@ -9069,6 +9091,10 @@ function render() {
       if (action === "copy") {
         const ok = await copyTextToClipboard(url);
         showShareToast(ok ? "Link copied" : "Could not copy link");
+      } else if (action === "copy-text") {
+        const timelineText = await buildAddressTimelineClipboardText(shop.number);
+        const ok = await copyTextToClipboard(timelineText);
+        showShareToast(ok ? "Timeline copied" : "Could not copy timeline");
       } else if (action === "email") {
         const subject = encodeURIComponent(
           `${shop.number} Stoke Newington Church Street - All the businesses that have operated there`
@@ -9701,6 +9727,10 @@ function attachEvents() {
       if (action === "copy") {
         const ok = await copyTextToClipboard(url);
         showShareToast(ok ? "Link copied" : "Could not copy link");
+      } else if (action === "copy-text") {
+        const timelineText = await buildAddressTimelineClipboardText(number);
+        const ok = await copyTextToClipboard(timelineText);
+        showShareToast(ok ? "Timeline copied" : "Could not copy timeline");
       } else if (action === "email") {
         const subject = encodeURIComponent(
           `${number} Stoke Newington Church Street - All the businesses that have operated there`
