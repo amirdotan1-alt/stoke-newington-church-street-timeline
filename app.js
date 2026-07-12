@@ -118,7 +118,7 @@ const VISIBLE_SHOPS_CACHE_LIMIT = 300;
 const RENDERABLE_SEGMENTS_CACHE_LIMIT = 12000;
 const MIN_ZOOM_PERCENT = 10;
 const MAX_ZOOM_PERCENT = 100;
-const SURVEY_YEARS = Array.from({ length: 11 }, (_, idx) => 2015 + idx);
+const SURVEY_YEARS = Array.from({ length: 12 }, (_, idx) => 2015 + idx);
 const SURVEY_IMAGE_BASE_PATH = "./visual-survey";
 const SURVEY_ASSET_VERSION = APP_BUILD;
 const SURVEY_EXCLUDED_ADDRESSES = new Set(["8", "137", "152", "143", "141", "133", "28", "34", "36", "38", "40", "60", "73", "109", "184", "201"]);
@@ -4664,11 +4664,11 @@ function renderSurveyLightboxTimeline() {
     item.setAttribute("tabindex", "0");
     const years = document.createElement("span");
     years.className = "detail-years survey-lightbox-timeline-years";
-    years.textContent = formatYearRange(segment.from, segment.to);
+    years.textContent = formatHistoryYearRange(segment);
     const name = document.createElement("span");
     name.className = `detail-name survey-lightbox-timeline-name ${segment.kind === "vacant" ? "vacant" : ""}`.trim();
-    name.textContent = segment.label;
-    name.title = segment.label;
+    name.innerHTML = renderDetailLabelHtml(getDisplayLabelForSegment(segment), []);
+    name.title = getDisplayLabelForSegment(segment);
     item.appendChild(years);
     item.appendChild(name);
     const selectItem = () => {
